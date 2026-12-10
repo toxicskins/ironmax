@@ -65,8 +65,12 @@ export async function refundablePurchases(userId: string, db: Db = prisma, now =
  */
 export async function closeAccount(userId: string, opts: { refund: boolean; reason: string }) {
   return prisma.$transaction(async (db) => {
+    // Claim the closure first: only one concurrent request can flip closedAt from null, so two
+    // simultaneous close requests can't both queue refunds.
+    const claimed = await db.user.updateMany({ where: { id: userId, closedAt: null }, data: { closedAt: new Date() } });
+    if (claimed.count === 0) return null;
     const user = await db.user.findUnique({ where: { id: userId }, include: { wallet: true } });
-    if (!user || user.closedAt) return null;
+    if (!user) return null;
 
     const refunds = opts.refund ? await refundablePurchases(userId, db) : [];
     const refundedCoins = refunds.reduce((s, r) => s + r.coins, 0);
@@ -74,7 +78,8 @@ export async function closeAccount(userId: string, opts: { refund: boolean; reas
     const forfeited = balance - refundedCoins;
 
     for (const r of refunds) {
-      await db.transaction.update({ where: { id: r.id }, data: { refundStatus: "REQUESTED" } });
+      const marked = await db.transaction.updateMany({ where: { id: r.id, refundStatus: null }, data: { refundStatus: "REQUESTED" } });
+      if (marked.count === 0) throw new Error(`Purchase ${r.id} was already queued for refund`);
       await db.transaction.create({
         data: { userId, type: "REFUND", coinsDelta: -r.coins, eurAmount: r.eurAmount, note: `Refund queued on account closure for purchase ${r.id}` },
       });
@@ -85,7 +90,6 @@ export async function closeAccount(userId: string, opts: { refund: boolean; reas
       });
     }
     await db.wallet.updateMany({ where: { userId }, data: { coins: 0 } });
-    await db.user.update({ where: { id: userId }, data: { closedAt: new Date() } });
 
     return { email: user.email, refunds, forfeited };
   });
