@@ -23,11 +23,18 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     }),
   ],
   callbacks: {
-    jwt: ({ token, user }) => {
+    jwt: async ({ token, user }) => {
       if (user) {
         token.role = (user as { role: string }).role;
         token.sub = user.id;
+        return token;
       }
+      // JWTs live up to 30 days: re-check the account on every use so a closed account is signed
+      // out at once and a role change takes effect immediately.
+      if (!token.sub) return null;
+      const current = await prisma.user.findUnique({ where: { id: token.sub }, select: { role: true, closedAt: true } });
+      if (!current || current.closedAt) return null;
+      token.role = current.role;
       return token;
     },
     session: ({ session, token }) => {

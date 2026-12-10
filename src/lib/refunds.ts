@@ -5,12 +5,26 @@ import { REFUND_WINDOW_DAYS } from "@/lib/company";
 type Db = PrismaClient | Prisma.TransactionClient;
 
 /**
- * Time of the player's most recent game round of any kind, or null if they never played.
- * Instant games log a Bet; the multi-step games log their own *Round row at start.
+ * Time of the player's most recent game activity, or null if they never played. Every stake
+ * (including later raises/doubles in multi-step games) writes a BET transaction and every payout
+ * a WIN, so those catch play that continues after a round started. A round that is still open
+ * counts as "now", since it can keep running after a purchase.
  */
 export async function lastRoundAt(userId: string, db: Db = prisma): Promise<Date | null> {
+  const active = { where: { userId, status: "active" }, select: { id: true } };
+  const open = await Promise.all([
+    db.minesRound.findFirst(active),
+    db.blackjackRound.findFirst(active),
+    db.towerRound.findFirst(active),
+    db.hiLoRound.findFirst(active),
+    db.baccaratRound.findFirst(active),
+    db.holdemRound.findFirst(active),
+  ]);
+  if (open.some((r) => r !== null)) return new Date(8640000000000000); // blocks every purchase
+
   const q = { where: { userId }, orderBy: { createdAt: "desc" as const }, select: { createdAt: true } };
   const rows = await Promise.all([
+    db.transaction.findFirst({ ...q, where: { userId, type: { in: ["BET", "WIN"] } } }),
     db.bet.findFirst(q),
     db.minesRound.findFirst(q),
     db.blackjackRound.findFirst(q),
@@ -69,6 +83,9 @@ export async function closeAccount(userId: string, opts: { refund: boolean; reas
     // simultaneous close requests can't both queue refunds.
     const claimed = await db.user.updateMany({ where: { id: userId, closedAt: null }, data: { closedAt: new Date() } });
     if (claimed.count === 0) return null;
+    // Lock the wallet row so a purchase credit or game debit can't change the balance between the
+    // eligibility check below and zeroing it.
+    await db.$queryRaw`SELECT id FROM "Wallet" WHERE "userId" = ${userId} FOR UPDATE`;
     const user = await db.user.findUnique({ where: { id: userId }, include: { wallet: true } });
     if (!user) return null;
 
