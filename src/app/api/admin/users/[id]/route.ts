@@ -9,6 +9,7 @@ const schema = z.object({
   lastName: z.string().optional(),
   billingAddress: z.string().optional(),
   role: z.enum(["USER", "ADMIN"]).optional(),
+  purchasesPaused: z.boolean().optional(),
 });
 
 export async function PATCH(req: Request, { params }: { params: Promise<{ id: string }> }) {

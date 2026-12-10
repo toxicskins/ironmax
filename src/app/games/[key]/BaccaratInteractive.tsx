@@ -146,7 +146,7 @@ export function BaccaratInteractive({ minStake, maxStake, initialCoins }: {
                     {payout > 0 ? `+${payout} points` : "No win this time"}
                   </p>
                   <p className="text-sm text-zinc-500 capitalize">
-                    {winner === "tie" ? "Tie" : `${winner} wins`} — you bet {bet}
+                    {winner === "tie" ? "Tie" : `${winner} wins`} — your pick: {bet}
                   </p>
                 </div>
               )}

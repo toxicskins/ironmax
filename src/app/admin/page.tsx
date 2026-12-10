@@ -43,6 +43,7 @@ export default async function AdminPage() {
               coinsDelta: d.coinsDelta,
               status: d.status,
               invoiceId: d.invoice?.id ?? null,
+              refundStatus: d.refundStatus,
             }}
           />
         ))}
@@ -58,6 +59,7 @@ export default async function AdminPage() {
           <AdminUserRow key={u.id} user={{
             id: u.id, email: u.email, coins: u.wallet?.coins ?? 0, role: u.role,
             firstName: u.firstName ?? "", lastName: u.lastName ?? "", billingAddress: u.billingAddress ?? "",
+            closed: !!u.closedAt, purchasesPaused: u.purchasesPaused,
           }} />
         ))}
       </div>

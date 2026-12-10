@@ -7,7 +7,8 @@ import { HeaderNav } from "./HeaderNav";
 import { SessionProviderWrapper } from "./SessionProviderWrapper";
 import { PaymentBadges } from "./PaymentBadges";
 import { CookieBanner } from "./CookieBanner";
-import { COMPANY } from "@/lib/company";
+import { AgeGate } from "./AgeGate";
+import { COMPANY, MIN_AGE } from "@/lib/company";
 import "./globals.css";
 
 /**
@@ -108,11 +109,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               Card payments are secured with 3-D Secure.
               <br />
               {"\n"}
-              © {new Date().getFullYear()} IRONMAX. For entertainment purposes only. 18+.
+              © {new Date().getFullYear()} IRONMAX. For entertainment purposes only. {MIN_AGE}+ only.
             </p>
           </div>
         </footer>
         <CookieBanner />
+        <AgeGate />
        </SessionProviderWrapper>
       </body>
     </html>

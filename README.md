@@ -30,8 +30,10 @@ npm run dev
    PrivateLink setup with Vercel — otherwise keep it private and use Vercel's AWS integration).
 2. Create a database + user, then set `DATABASE_URL` in Vercel's project env vars:
    `postgresql://USER:PASSWORD@HOST:5432/DBNAME?sslmode=require`
-3. Run `npx prisma migrate deploy` (from CI or locally pointed at the RDS instance) to apply
-   the schema — do this before or during first deploy, not automatically on every build.
+3. Migrations are applied automatically: `npm run build` runs `prisma migrate deploy` before
+   `next build`, so every Vercel deploy brings the database schema up to date before the new code
+   goes live. Keep migrations backward-compatible (add, don't drop/rename in the same deploy),
+   since the old deployment keeps serving until the new build finishes.
 
 ### 2. App — Vercel
 1. `vercel link`, then set env vars from `.env.example` in the Vercel dashboard

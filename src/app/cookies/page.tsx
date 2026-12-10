@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { COMPANY, COOKIE_CHOICE_NAME } from "@/lib/company";
+import { AGE_CONFIRMED_NAME, COMPANY, COOKIE_CHOICE_NAME, MIN_AGE } from "@/lib/company";
 import { LegalPage, Section, linkCls } from "../LegalPage";
 
 export const metadata = { title: "Cookie Policy — IRONMAX" };
@@ -29,6 +29,12 @@ const COOKIES = [
     purpose: "Remembers that you have seen the cookie notice and your choice.",
     type: "Strictly necessary",
     duration: "12 months",
+  },
+  {
+    name: AGE_CONFIRMED_NAME,
+    purpose: `Remembers that you confirmed you are ${MIN_AGE} or older, so the age check is not shown on every visit.`,
+    type: "Strictly necessary",
+    duration: "30 days",
   },
 ];
 

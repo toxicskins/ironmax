@@ -1140,7 +1140,7 @@ export function GameResultView({ category, gameKey, detail, win, onRevealed }: {
             </div>
             <div className="text-2xl font-extrabold text-zinc-200">Total: {sum}</div>
             <div className="text-sm text-zinc-400">
-              You bet <span className="capitalize text-amber-400 font-semibold">{betLabel}</span>
+              Your pick: <span className="capitalize text-amber-400 font-semibold">{betLabel}</span>
               {isTriple && bet !== "triple" && bet !== "any-triple" && (
                 <span className="text-red-400 font-semibold"> — triple! Both sides lose</span>
               )}

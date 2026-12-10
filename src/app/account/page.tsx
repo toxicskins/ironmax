@@ -4,12 +4,13 @@ import { DepositForm } from "./DepositForm";
 import { AccountTabs } from "./AccountTabs";
 import { SettingsForm } from "./SettingsForm";
 import { FloatingOrbs } from "../FloatingOrbs";
+import { refundablePurchases } from "@/lib/refunds";
 
 export default async function AccountPage() {
   const session = await auth();
   const userId = (session!.user as { id: string }).id;
 
-  const [wallet, transactions, orders, user, paymentMethods] = await Promise.all([
+  const [wallet, transactions, orders, user, paymentMethods, refundable] = await Promise.all([
     prisma.wallet.findUnique({ where: { userId } }),
     prisma.transaction.findMany({ where: { userId }, orderBy: { createdAt: "desc" }, take: 30 }),
     prisma.transaction.findMany({
@@ -23,6 +24,7 @@ export default async function AccountPage() {
       select: { id: true, name: true, imageUrl: true },
       orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
     }),
+    refundablePurchases(userId),
   ]);
 
   const overview = (
@@ -97,6 +99,10 @@ export default async function AccountPage() {
       email: user!.email,
       firstName: user!.firstName ?? "",
       lastName: user!.lastName ?? "",
+    }} closure={{
+      points: wallet?.coins ?? 0,
+      refundEur: refundable.reduce((s, r) => s + r.eurAmount, 0),
+      refundPoints: refundable.reduce((s, r) => s + r.coins, 0),
     }} />
   );
 

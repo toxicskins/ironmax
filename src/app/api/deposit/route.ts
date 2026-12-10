@@ -36,6 +36,11 @@ export async function POST(req: Request) {
   if (!parsed.success) return NextResponse.json({ error: "Invalid input" }, { status: 400 });
 
   const userId = (session.user as { id: string }).id;
+  const buyer = await prisma.user.findUnique({ where: { id: userId }, select: { closedAt: true, purchasesPaused: true } });
+  if (!buyer || buyer.closedAt) return NextResponse.json({ error: "Account is closed" }, { status: 403 });
+  if (buyer.purchasesPaused) {
+    return NextResponse.json({ error: "Purchases are paused on this account while a payment dispute is open. Please contact support." }, { status: 403 });
+  }
   const coins = Math.round(parsed.data.eurAmount * COINS_PER_EUR);
   const { billing } = parsed.data;
 

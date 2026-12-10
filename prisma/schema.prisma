@@ -17,6 +17,8 @@ enum TxType {
   BET
   WIN
   ADMIN_ADJUST
+  BONUS
+  REFUND
 }
 
 enum TxStatus {
@@ -34,6 +36,11 @@ model User {
   lastName       String?
   billingAddress String?
   createdAt      DateTime @default(now())
+  // Set when the account is closed (by the player or by us). Closed accounts can't sign in or buy.
+  closedAt        DateTime?
+  // Set by an admin after a payment reversal/chargeback: new purchases are blocked until the
+  // dispute with the bank is resolved (Terms, "Payment reversed later").
+  purchasesPaused Boolean  @default(false)
 
   wallet       Wallet?
   transactions Transaction[]
@@ -76,6 +83,10 @@ model Transaction {
   billingName    String?
   billingPhone   String?
   billingAddress String?
+
+  // Refund tracking for DEPOSIT rows: null = not refunded, "REQUESTED" = queued for a card
+  // refund (e.g. auto-queued on account closure), "REFUNDED" = admin sent it back via PayNet.
+  refundStatus   String?
 
   invoice        Invoice?
 }

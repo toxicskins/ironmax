@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { COMPANY } from "@/lib/company";
+import { COMPANY, MIN_AGE } from "@/lib/company";
 import { LegalPage, Section, List, linkCls } from "../LegalPage";
 
 export const metadata = { title: "Privacy Policy — IRONMAX" };
@@ -116,7 +116,7 @@ export default function PrivacyPage() {
       </Section>
 
       <Section title="10. Children">
-        <p>IRONMAX is only for adults aged 18 or over. We do not knowingly collect data from children.</p>
+        <p>IRONMAX is only for adults aged {MIN_AGE} or over. We do not knowingly collect data from children.</p>
       </Section>
 
       <Section title="11. Changes">
