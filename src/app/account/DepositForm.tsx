@@ -151,8 +151,9 @@ export function DepositForm({
         <p>
           Points are a virtual in-platform balance used only to play games on IRONMAX. Points have no cash
           value, cannot be exchanged for money, transferred to another account, or withdrawn under any
-          circumstance. Points are credited instantly after payment. Undelivered Points, duplicate charges
-          and fully unused purchases (within 14 days) can be refunded to your card — see the{" "}
+          circumstance. Points are credited instantly after payment. Undelivered Points and duplicate charges
+          are always refunded, and a purchase can be refunded within 14 days if you have not played any
+          game round since it was credited — see the{" "}
           <Link href="/refund-policy" className="text-amber-400 hover:underline">Refund Policy</Link> and{" "}
           <Link href="/delivery-policy" className="text-amber-400 hover:underline">Delivery Policy</Link>.
         </p>
@@ -215,8 +216,9 @@ export function DepositForm({
           <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)}
             className="mt-0.5 w-4 h-4 accent-amber-500 shrink-0" />
           <span>
-            I understand that by purchasing digital goods and requesting immediate delivery, I waive my
-            statutory right of withdrawal once delivery begins. <span className="text-red-400">*</span>
+            I ask you to credit my Points immediately. I agree that delivery starts at once, and I confirm
+            that I lose my statutory 14-day right of withdrawal (Article 16(m), Directive 2011/83/EU). This
+            does not affect the goodwill refunds in the Refund Policy. <span className="text-red-400">*</span>
             <span className="block text-zinc-600 mt-0.5">Required for EU/UK customers purchasing digital content.</span>
           </span>
         </label>

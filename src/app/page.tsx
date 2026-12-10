@@ -7,13 +7,14 @@ import { themeFor } from "./games/[key]/theme";
 import { Logo } from "./Logo";
 import { HeroAction } from "./HeroAction";
 import { FloatingOrbs } from "./FloatingOrbs";
+import { WELCOME_POINTS } from "@/lib/company";
 
 const TICKER_ITEMS = GAMES.map((g) => g.name);
 
 const STEPS = [
-  { n: "1", icon: "🪪", title: "Sign up", body: "Create a free account in seconds — no card needed to sign up." },
+  { n: "1", icon: "🪪", title: "Sign up", body: `Create a free account in seconds and get ${WELCOME_POINTS} free welcome Points — no card needed.` },
   { n: "2", icon: "💳", title: "Top up", body: "100 points = €1. Add points whenever you want to play." },
-  { n: "3", icon: "🎮", title: "Play & chase the win", body: `${GAMES.length} games, provably-fair outcomes, instant results.` },
+  { n: "3", icon: "🎮", title: "Play", body: `${GAMES.length} games, provably-fair outcomes, instant results.` },
 ];
 
 const TRUST = [
@@ -25,7 +26,7 @@ const TRUST = [
 
 const HERO_STATS = [
   { value: String(GAMES.length), label: "games" },
-  { value: "€0", label: "cash prizes — just for fun" },
+  { value: String(WELCOME_POINTS), label: "free welcome Points" },
   { value: "24/7", label: "instant play" },
 ];
 
@@ -66,7 +67,7 @@ export default async function Home() {
 
   return (
     <div className="flex flex-col flex-1">
-      {/* Jackpot ticker — a scrolling marquee strip like a real casino lobby sign */}
+      {/* Game-name ticker — a scrolling marquee strip like a real casino lobby sign */}
       <div className="relative overflow-hidden border-b border-amber-500/20 bg-gradient-to-r from-zinc-950 via-amber-950/40 to-zinc-950 py-2">
         <div className="flex whitespace-nowrap ticker-track">
           {/* The second copy only makes the marquee loop seamlessly, so it is hidden from readers.
@@ -98,9 +99,9 @@ export default async function Home() {
         </div>
 
         <h1 className="relative z-10 text-6xl sm:text-8xl font-black tracking-tight max-w-3xl leading-[0.95]">
-          Spin. Bet.{" "}
+          Spin. Play.{" "}
           <span className="glow-pulse bg-gradient-to-b from-amber-300 via-amber-400 to-orange-500 bg-clip-text text-transparent drop-shadow-[0_0_45px_rgba(245,158,11,0.9)]">
-            Win big.
+            Have fun.
           </span>
         </h1>
         <p className="relative z-10 max-w-xl text-zinc-300 text-lg mt-2">

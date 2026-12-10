@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { COMPANY } from "@/lib/company";
+import { COMPANY, REFUND_WINDOW_DAYS } from "@/lib/company";
 import { LegalPage, Section, List, linkCls } from "../LegalPage";
 
 export const metadata = { title: "Refund Policy — IRONMAX" };
@@ -16,22 +16,29 @@ export default function RefundPolicyPage() {
         </p>
       }
     >
-      <Section title="1. When you can get a refund">
-        <List>
-          <li><strong>Points not delivered.</strong> If you were charged but the Points were not credited and we cannot credit them, you get a full refund.</li>
-          <li><strong>Duplicate or wrong charge.</strong> If you were charged twice or charged an amount different from the order summary, the extra amount is refunded in full.</li>
-          <li><strong>Unused Points.</strong> You may ask for a refund of a purchase within 14 days of the payment if none of the Points from that purchase have been used.</li>
-          <li><strong>Where the law requires it.</strong> Nothing in this policy limits your mandatory rights as a consumer.</li>
-        </List>
+      <Section title="1. Your statutory right of withdrawal">
+        <p>
+          When you ask us to credit Points immediately, you agree that delivery starts at once, and you
+          confirm that you lose your statutory 14-day right of withdrawal (Article 16(m), Directive
+          2011/83/EU).
+        </p>
       </Section>
 
-      <Section title="2. When a refund is not available">
+      <Section title="2. Goodwill refunds">
         <p>
-          Points are digital content delivered immediately. When you buy them you ask for immediate
-          delivery and acknowledge that you lose the statutory 14-day right of withdrawal once delivery
-          begins (Article 16(m) of Directive 2011/83/EU). Apart from the cases in Section 1, Points that
-          have already been used in games are not refundable. Points are never exchanged for cash.
+          Separately, as a goodwill policy that doesn&apos;t affect your legal rights, we refund purchases
+          under these rules:
         </p>
+        <List>
+          <li><strong>No rounds played since the purchase.</strong> You can get a refund for a purchase within {REFUND_WINDOW_DAYS} days if you have not played any game round since that purchase was credited.</li>
+          <li><strong>Points won in games are never refundable.</strong> Free Points, including the welcome Points, are never refundable either.</li>
+          <li><strong>Balance must cover it.</strong> We refund the price you paid and take that number of Points off your balance. If your balance is lower than that amount, the purchase is no longer refundable.</li>
+          <li><strong>Points not delivered.</strong> If you were charged but the Points were not credited and we cannot credit them, you get a full refund.</li>
+          <li><strong>Duplicate or wrong charge.</strong> If you were charged twice or charged an amount different from the order summary, the extra amount is refunded in full.</li>
+          <li><strong>Account closure.</strong> When an account is closed — by you or by us — purchases that qualify under these rules are refunded automatically, except where we close the account because of fraud or a reversed payment.</li>
+          <li><strong>Where the law requires it.</strong> Nothing in this policy limits your mandatory rights as a consumer.</li>
+        </List>
+        <p>Points are never exchanged for cash.</p>
       </Section>
 
       <Section title="3. How to request a refund">

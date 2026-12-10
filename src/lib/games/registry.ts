@@ -158,9 +158,9 @@ export const GAMES: GameDef[] = [
   },
   {
     key: "slots-fruits", name: "Fruit Star", category: "slots", minStake: 1, maxStake: 500,
-    description: "Spin 5 reels. Match 3, 4, or 5 of the same fruit for a bigger payout — the star pays the jackpot.",
+    description: "Spin 5 reels. Match 3, 4, or 5 of the same fruit for more Points — the star pays the most.",
     rules: [
-      "★ Star: 12.5x (3 in a row) / 41x (4) / 206x (5, jackpot)",
+      "★ Star: 12.5x (3 in a row) / 41x (4) / 206x (5, top multiplier)",
       "🍇 Grape: 4.1x (3) / 12.5x (4) / 41x (5)",
       "🍉 Watermelon: 2.5x (3) / 7.4x (4) / 25x (5)",
       "🍊 Orange: 1.6x (3) / 4.1x (4) / 12.5x (5)",
@@ -204,7 +204,7 @@ export const GAMES: GameDef[] = [
     rules: [
       "Grey segments (0x): lose your stake — every other segment, 6 of 12",
       "Yellow segments (1x-3x): a solid win, size varies by segment — 5 of 12",
-      "Red segment (10x): the one jackpot, also on a win slot",
+      "Red segment (10x): the top multiplier, also on a win slot",
       "Segments strictly alternate win/lose/win/lose around the wheel",
     ],
     // NOTE — RTP is no longer ~96% here: at explicit user request, x3 and x10 were set on two
@@ -329,7 +329,7 @@ export const GAMES: GameDef[] = [
   },
   {
     key: "keno", name: "Keno", category: "board", minStake: 1, maxStake: 500,
-    description: "Pick 6 numbers from 1–40. 10 numbers are drawn — match 3 or more of your picks for a payout, all 6 for the top prize.",
+    description: "Pick 6 numbers from 1–40. 10 numbers are drawn — match 3 or more of your picks to earn Points, all 6 for the top multiplier.",
     rules: [
       "Pick 6 numbers from 1–40; 10 numbers are drawn",
       "0–2 matches: lose your stake",
@@ -443,11 +443,11 @@ export const GAMES: GameDef[] = [
   },
   {
     key: "video-poker", name: "Texas Hold'em", category: "cards", minStake: 1, maxStake: 500,
-    description: "Heads-up against the house bot. You each get 2 hole cards, then 5 community cards come out in the middle — bet, call, raise, or go all-in across four streets.",
+    description: "Heads-up against the house bot. You each get 2 hole cards, then 5 community cards come out in the middle — check, call, raise, or go all-in across four streets.",
     rules: [
       "You and the bot each get 2 hole cards, face down",
       "5 community cards are dealt to the middle in stages: flop (3), turn (1), river (1)",
-      "After each stage, bet: check or bet if nothing's owed, call or raise if the bot bet, or go all-in anytime",
+      "After each stage, act: check or raise if nothing's owed, call or raise if the bot raised, or go all-in anytime",
       "Fold to give up the hand and whatever you've put in the pot",
       "If both players are still in after the river, best 5-card hand from your 2 + the 5 community cards wins the pot",
       "Going all-in skips straight to showing every remaining community card at once",
@@ -471,7 +471,7 @@ export const GAMES: GameDef[] = [
   },
   {
     key: "sic-bo", name: "Dice Roll", category: "dice", minStake: 1, maxStake: 500,
-    description: "Three dice roll. Pick an outcome — Small/Big, Odd/Even, or call a specific triple for a long-shot jackpot.",
+    description: "Three dice roll. Pick an outcome — Small/Big, Odd/Even, or call a specific triple for a long-shot top multiplier.",
     rules: [
       "Small (4-10) or Big (11-17): win 2x — any triple busts both",
       "Odd or Even total: win 2x — any triple busts both",
@@ -604,12 +604,12 @@ export const GAMES: GameDef[] = [
   },
   {
     key: "golden-ticket", name: "Golden Ticket", category: "board", minStake: 1, maxStake: 500,
-    description: "5 tickets, face down — you pick which one to open. Whatever prize is underneath is your payout.",
+    description: "5 tickets, face down — you pick which one to open. Whatever multiplier is underneath is what you get back in Points.",
     rules: [
       "1x: common small win",
       "2x: a solid win",
       "6x: a rare bigger win",
-      "30x: the jackpot ticket",
+      "30x: the top ticket",
       "Blank ticket: lose your stake",
       "Only your chosen ticket pays — the other 4 shown afterward are for curiosity, not extra winnings",
     ],

@@ -1,4 +1,4 @@
-import { COMPANY } from "@/lib/company";
+import { COMPANY, MIN_AGE } from "@/lib/company";
 
 export const metadata = { title: "Responsible Gaming — IRONMAX" };
 
@@ -21,7 +21,7 @@ export default function ResponsibleGamingPage() {
           <h2 className="text-lg font-bold text-white mb-2">Good habits</h2>
           <ul className="list-disc pl-5 flex flex-col gap-1.5">
             <li>Set a points budget before you start a session, and stop when you hit it.</li>
-            <li>Treat losses as final — chasing a loss with a bigger bet is how budgets disappear.</li>
+            <li>Treat losses as final — chasing a loss with a bigger round is how budgets disappear.</li>
             <li>Take breaks. If a session stops feeling fun, that's the signal to stop.</li>
             <li>Never spend money you need for essentials on point top-ups.</li>
           </ul>
@@ -51,7 +51,7 @@ export default function ResponsibleGamingPage() {
         </section>
 
         <section>
-          <p className="font-semibold text-zinc-200">18+. This platform is not intended for minors.</p>
+          <p className="font-semibold text-zinc-200">{MIN_AGE}+. This platform is not intended for minors.</p>
         </section>
       </div>
     </div>
