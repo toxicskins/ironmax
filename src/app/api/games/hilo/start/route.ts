@@ -21,7 +21,7 @@ export async function POST(req: Request) {
   const game = getGame("hilo");
   if (!game) return NextResponse.json({ error: "Unknown game" }, { status: 404 });
   if (stake < game.minStake || stake > game.maxStake) {
-    return NextResponse.json({ error: "Stake out of range" }, { status: 400 });
+    return NextResponse.json({ error: "Points per round out of range" }, { status: 400 });
   }
 
   const userId = (session.user as { id: string }).id;

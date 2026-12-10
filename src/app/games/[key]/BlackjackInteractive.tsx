@@ -237,7 +237,7 @@ export function BlackjackInteractive({ minStake, maxStake, initialCoins }: {
           ) : resuming ? (
             <p className="text-sm text-zinc-500">Loading…</p>
           ) : phase === "setup" ? (
-            <p className="text-sm text-zinc-500 relative z-10">Choose your stake, then press Deal</p>
+            <p className="text-sm text-zinc-500 relative z-10">Choose your Points per round, then press Deal</p>
           ) : (
             <>
               <div className="flex flex-col items-center gap-2 relative z-10">
@@ -301,7 +301,7 @@ export function BlackjackInteractive({ minStake, maxStake, initialCoins }: {
               <div className="text-lg font-bold tabular-nums text-zinc-100">{coins.toLocaleString("en-US")}</div>
             </div>
             <div className="flex flex-col gap-1 ml-auto sm:w-40">
-              <label className="text-[10px] uppercase tracking-wide text-zinc-500">Stake</label>
+              <label className="text-[10px] uppercase tracking-wide text-zinc-500">Points per round</label>
               <div className="flex items-center flex-1 rounded-lg border border-zinc-700 bg-zinc-950 overflow-hidden">
                 <button type="button" disabled={loading} onClick={() => setStake((s) => Math.max(minStake, s - 1))}
                   className="w-10 h-full flex items-center justify-center text-lg text-zinc-400 hover:text-amber-400 hover:bg-zinc-900 transition-colors">−</button>
@@ -321,7 +321,7 @@ export function BlackjackInteractive({ minStake, maxStake, initialCoins }: {
           >
             {loading ? "Dealing…" : "Deal"}
           </button>
-          {loggedIn && stake > coins && <p className="text-amber-400 text-sm">Not enough points for this stake.</p>}
+          {loggedIn && stake > coins && <p className="text-amber-400 text-sm">Not enough Points for this round.</p>}
         </div>
       )}
 

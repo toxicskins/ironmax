@@ -147,12 +147,12 @@ export const GAMES: GameDef[] = [
     key: "slots-classic", name: "Classic 777", category: "slots", minStake: 1, maxStake: 500,
     description: "Spin 3 reels. Land 3 matching symbols across the row to win — sevens pay the most, lemons the least.",
     rules: [
-      "Three 7️⃣ in a row: 86x your stake",
-      "Three BAR in a row: 32x your stake",
-      "Three 🔔 in a row: 22x your stake",
-      "Three 🍒 in a row: 14x your stake",
-      "Three 🍋 in a row: 9x your stake",
-      "Any non-matching row: lose your stake",
+      "Three 7️⃣ in a row: 86x the Points you played",
+      "Three BAR in a row: 32x the Points you played",
+      "Three 🔔 in a row: 22x the Points you played",
+      "Three 🍒 in a row: 14x the Points you played",
+      "Three 🍋 in a row: 9x the Points you played",
+      "Any non-matching row: the round ends with no Points back",
     ],
     play: (next) => spinSlots(next, SLOT_SYMBOLS_CLASSIC, 3, SLOT_PAYTABLE_CLASSIC),
   },
@@ -165,7 +165,7 @@ export const GAMES: GameDef[] = [
       "🍉 Watermelon: 2.5x (3) / 7.4x (4) / 25x (5)",
       "🍊 Orange: 1.6x (3) / 4.1x (4) / 12.5x (5)",
       "🟣 Plum: 0.8x (3) / 2.5x (4) / 6.1x (5)",
-      "Fewer than 3 matching symbols: lose your stake",
+      "Fewer than 3 matching symbols: the round ends with no Points back",
     ],
     play: (next) => spinSlots(next, SLOT_SYMBOLS_FRUITS, 5, SLOT_PAYTABLE_FRUITS),
   },
@@ -175,8 +175,8 @@ export const GAMES: GameDef[] = [
     rules: [
       "Pick a target multiplier from 1.01x to 96x",
       "A random multiplier is rolled; you win if it lands at or above your target",
-      "Win payout = your chosen target multiplier, applied to your stake",
-      "Roll lands below your target: lose your stake",
+      "Win payout = your chosen target multiplier, applied to the Points you played",
+      "Roll lands below your target: the round ends with no Points back",
     ],
     play: (next, params) => rollUnder(next, Number(params?.targetBp ?? 1000)),
     validateParams: (params) => invalidTargetBp(params?.targetBp),
@@ -186,8 +186,8 @@ export const GAMES: GameDef[] = [
     description: "Call heads or tails before the flip. Guess right to win — landing on the rare edge always loses.",
     rules: [
       "Call heads or tails before the flip",
-      "Correct call (48% chance each side): 2x your stake",
-      "Wrong call, or the coin lands on its rare edge (4% chance): lose your stake",
+      "Correct call (48% chance each side): 2x the Points you played",
+      "Wrong call, or the coin lands on its rare edge (4% chance): the round ends with no Points back",
     ],
     play: (next, params) => {
       const call = String(params?.call ?? "heads") === "tails" ? "tails" : "heads";
@@ -202,7 +202,7 @@ export const GAMES: GameDef[] = [
     key: "wheel", name: "Fortune Wheel", category: "wheel", minStake: 1, maxStake: 500,
     description: "Spin the wheel. 12 equal segments, alternating win/lose all the way around.",
     rules: [
-      "Grey segments (0x): lose your stake — every other segment, 6 of 12",
+      "Grey segments (0x): the round ends with no Points back — every other segment, 6 of 12",
       "Yellow segments (1x-3x): a solid win, size varies by segment — 5 of 12",
       "Red segment (10x): the top multiplier, also on a win slot",
       "Segments strictly alternate win/lose/win/lose around the wheel",
@@ -230,7 +230,7 @@ export const GAMES: GameDef[] = [
     rules: [
       "Pick red or black: win if the ball lands on that color (18/37 chance, ~48.6%) — pays 2x",
       "Pick green (0): win only if the ball lands on 0 (1/37 chance) — pays 35.5x",
-      "Any other result: lose your stake",
+      "Any other result: the round ends with no Points back",
     ],
     play: (next, params) => {
       const bet = String(params?.bet ?? "red");
@@ -255,7 +255,7 @@ export const GAMES: GameDef[] = [
     rules: [
       "Pick how many mines are hidden (1–24), then click any tile on the 5×5 board to reveal it",
       "Every safe tile you reveal raises your multiplier — cash out any time after your first pick",
-      "Hit a mine and you lose your stake, whatever you'd built up",
+      "Hit a mine and the round ends with no Points back, whatever you'd built up",
       "Multiplier per safe pick = (1 ÷ safe-tile odds)^picks × 0.96",
     ],
     // This entry's `play` is unused for actual bets now — Mines is interactive (pick tiles one
@@ -280,7 +280,7 @@ export const GAMES: GameDef[] = [
       "Pick a difficulty: each sets how many tiles are on a floor and how many are safe",
       "Pick one tile per floor — a safe tile lets you climb to the next floor and raises your multiplier",
       "Cash out any time after your first climb, or keep going for a bigger multiplier",
-      "Pick a bomb tile and you lose your stake, whatever you'd built up",
+      "Pick a bomb tile and the round ends with no Points back, whatever you'd built up",
       "Multiplier per floor climbed = (tiles per floor ÷ safe tiles)^floors × 0.96",
     ],
     // This entry's `play` is unused for actual bets — Tower Climb is interactive (pick one tile
@@ -332,7 +332,7 @@ export const GAMES: GameDef[] = [
     description: "Pick 6 numbers from 1–40. 10 numbers are drawn — match 3 or more of your picks to earn Points, all 6 for the top multiplier.",
     rules: [
       "Pick 6 numbers from 1–40; 10 numbers are drawn",
-      "0–2 matches: lose your stake",
+      "0–2 matches: the round ends with no Points back",
       "3 matches: 5x · 4 matches: 10x",
       "5 matches: 40x · 6 matches (all correct): 219x",
     ],
@@ -362,8 +362,8 @@ export const GAMES: GameDef[] = [
     rules: [
       "The current card is dealt and shown before you guess anything",
       "Guess whether the next card will rank higher or lower than it",
-      "Correct guess: 2.04x your stake",
-      "Tie (same rank) or wrong guess: lose your stake",
+      "Correct guess: 2.04x the Points you played",
+      "Tie (same rank) or wrong guess: the round ends with no Points back",
     ],
     // This entry's `play` is unused for actual bets — Hi-Lo is interactive (see the shown card,
     // then guess) via /api/games/hilo/{start,pick}, which need the current card to persist
@@ -382,11 +382,11 @@ export const GAMES: GameDef[] = [
     description: "Real hand-by-hand blackjack. You're dealt 2 cards and choose Hit, Stand, or Double — the dealer plays after you stand.",
     rules: [
       "Hit to take another card, Stand to lock in your total and let the dealer play",
-      "Double (first move only): match your stake, take exactly one more card, then stand",
-      "Natural blackjack (21 on your first 2 cards): pays 2.5x your stake",
-      "Any other win (closer to 21 than the dealer, without busting): pays 2x your stake",
-      "Push (equal totals): stake refunded, no win or loss",
-      "Bust (over 21), or the dealer's total beats yours: lose your stake",
+      "Double (first move only): add the same Points again, take exactly one more card, then stand",
+      "Natural blackjack (21 on your first 2 cards): pays 2.5x the Points you played",
+      "Any other win (closer to 21 than the dealer, without busting): pays 2x the Points you played",
+      "Push (equal totals): your Points come back, no win or loss",
+      "Bust (over 21), or the dealer's total beats yours: the round ends with no Points back",
       "Dealer draws to 17 and stands — same rule the house plays by",
     ],
     // This entry's `play` is unused for actual bets — Blackjack is interactive (Hit/Stand/Double,
@@ -418,10 +418,10 @@ export const GAMES: GameDef[] = [
       "Your 2 cards are dealt and shown first; the Banker's 2 stay hidden until you pick",
       "Pick Player, Banker, or Tie, then both hands are revealed and resolved",
       "Every hand is exactly 2 cards a side — no 3rd-card draw",
-      "Player wins and you picked Player: 2.13x your stake",
-      "Banker wins and you picked Banker: 2.13x your stake",
-      "Tie and you picked Tie: 9.7x your stake",
-      "Wrong pick: lose your stake",
+      "Player wins and you picked Player: 2.13x the Points you played",
+      "Banker wins and you picked Banker: 2.13x the Points you played",
+      "Tie and you picked Tie: 9.7x the Points you played",
+      "Wrong pick: the round ends with no Points back",
     ],
     // This entry's `play` is unused for actual bets — Baccarat is interactive (your 2 cards are
     // shown before the Banker's, then you bet) via /api/games/baccarat/{start,pick}, which need
@@ -477,7 +477,7 @@ export const GAMES: GameDef[] = [
       "Odd or Even total: win 2x — any triple busts both",
       "Any triple (three of a kind, any number): win 34.5x",
       "A specific triple you call (e.g. all 4s): win 207x",
-      "Pick not matched: lose your stake",
+      "Pick not matched: the round ends with no Points back",
     ],
     // Genuinely random combinatorics (216 outcomes of 3d6), not a hand-tuned probability —
     // each bet's payout is 0.96 / (its real win chance), so the RTP falls out of the dice math.
@@ -522,7 +522,7 @@ export const GAMES: GameDef[] = [
       "Three 🔔 Bell in a line: 5.28x",
       "Three 🍒 Cherries in a line: 3.25x",
       "Three 🍀 Clover in a line: 2.23x",
-      "No line of 3 matching symbols: lose your stake",
+      "No line of 3 matching symbols: the round ends with no Points back",
       "Multiple winning lines: paid at the best one",
     ],
     play: (next) => {
@@ -545,7 +545,7 @@ export const GAMES: GameDef[] = [
     rules: [
       "Pick any 2 of the 8 face-down cards to flip",
       "Your 2 cards turn out to be a matching pair (1-in-7 chance): win 6.72x",
-      "No match: lose your stake",
+      "No match: the round ends with no Points back",
     ],
     // Which 2 of the 8 cards you flip is chosen in the game itself, after the bet has already
     // resolved (like Golden Ticket) — so the server only needs to decide win/lose here, matching
@@ -562,7 +562,7 @@ export const GAMES: GameDef[] = [
     rules: [
       "13 of the 25 numbers on your card are called",
       "Any complete row, column, or diagonal of called numbers: win 3.52x",
-      "No completed line: lose your stake",
+      "No completed line: the round ends with no Points back",
     ],
     play: (next) => {
       // Real bingo cards don't run 1-25 in reading order — each of the 5 columns draws its own
@@ -588,7 +588,7 @@ export const GAMES: GameDef[] = [
       "Marker 3: win 6.4x",
       "Marker 4: win 9.6x",
       "Marker 5 (farthest, longest shot): win 19.2x",
-      "The shell lands on a different marker: lose your stake",
+      "The shell lands on a different marker: the round ends with no Points back",
     ],
     play: (next, params) => {
       const target = Math.min(4, Math.max(0, Number(params?.target ?? 0)));
@@ -610,7 +610,7 @@ export const GAMES: GameDef[] = [
       "2x: a solid win",
       "6x: a rare bigger win",
       "30x: the top ticket",
-      "Blank ticket: lose your stake",
+      "Blank ticket: the round ends with no Points back",
       "Only your chosen ticket pays — the other 4 shown afterward are for curiosity, not extra winnings",
     ],
     play: (next) => {

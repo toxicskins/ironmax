@@ -238,7 +238,7 @@ export function GamePlayer({
               <div className="opacity-70">
                 <IdlePreview category={category} gameKey={gameKey} />
               </div>
-              <p className="text-sm text-zinc-500">Place your stake and press Play</p>
+              <p className="text-sm text-zinc-500">Choose your Points per round and press Play</p>
             </div>
           )}
         </div>
@@ -276,7 +276,7 @@ export function GamePlayer({
         <div className="hidden sm:block w-px self-stretch bg-gradient-to-b from-transparent via-zinc-700 to-transparent" />
 
         <div className="flex flex-col gap-1 sm:w-40">
-          <label className="text-[10px] uppercase tracking-wide text-zinc-500">Stake</label>
+          <label className="text-[10px] uppercase tracking-wide text-zinc-500">Points per round</label>
           <div className="flex items-center flex-1 rounded-lg border border-zinc-700 bg-zinc-950 overflow-hidden">
             <button type="button" onClick={() => setStake((s) => Math.max(minStake, s - 1))}
               className="w-10 h-full flex items-center justify-center text-lg text-zinc-400 hover:text-amber-400 hover:bg-zinc-900 transition-colors">
@@ -300,7 +300,7 @@ export function GamePlayer({
 
       {error && <p className="text-red-400 text-sm mt-3">{error}</p>}
       {loggedIn && stake > balance && (
-        <p className="text-amber-400 text-sm mt-3">Not enough points for this stake.</p>
+        <p className="text-amber-400 text-sm mt-3">Not enough Points for this round.</p>
       )}
 
       {result && revealed && (

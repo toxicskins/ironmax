@@ -6,6 +6,12 @@ import { SettingsForm } from "./SettingsForm";
 import { FloatingOrbs } from "../FloatingOrbs";
 import { refundablePurchases } from "@/lib/refunds";
 
+/** Player-facing names for transaction types — neutral wording, no "bet"/"win". */
+const TX_LABEL: Record<string, string> = {
+  DEPOSIT: "Points purchase", BET: "Game round", WIN: "Points from round",
+  ADMIN_ADJUST: "Balance adjustment", BONUS: "Free Points", REFUND: "Refund",
+};
+
 export default async function AccountPage() {
   const session = await auth();
   const userId = (session!.user as { id: string }).id;
@@ -54,7 +60,7 @@ export default async function AccountPage() {
     <div className="rounded-lg border border-zinc-800 divide-y divide-zinc-800">
       {transactions.map((t) => (
         <div key={t.id} className="flex justify-between px-4 py-2 text-sm">
-          <span className="text-zinc-400">{t.type} — {t.createdAt.toISOString().slice(0, 16).replace("T", " ")}</span>
+          <span className="text-zinc-400">{TX_LABEL[t.type] ?? t.type} — {t.createdAt.toISOString().slice(0, 16).replace("T", " ")}</span>
           <span className={t.coinsDelta >= 0 ? "text-emerald-400" : "text-red-400"}>
             {t.coinsDelta >= 0 ? "+" : ""}{t.coinsDelta}
           </span>
